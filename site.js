@@ -105,7 +105,6 @@ if($('.slidestory')){
  let idx=0;function slide(d){idx=(idx+d+3)%3;all('.chapter').forEach((c,j)=>c.hidden=j!==idx)}
  all('.pager button').forEach((b,i)=>b.onclick=()=>slide(i?1:-1));swipe($('.slidestory'),slide)
 }
-all('.timebar button').forEach((b,i)=>b.onclick=()=>{all('.bio article').forEach((a,j)=>a.hidden=i!==j);all('.timebar button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j))})
 const meter=$('.scrollmeter'),hero=$('.hero'),cover=$('.arch img'),inDemo=window.frameElement!==null
 function scrollEffect(){
  const y=root.scrollTop
@@ -120,7 +119,7 @@ const reveal=new IntersectionObserver(items=>{items.forEach(e=>{if(!e.isIntersec
  requestAnimationFrame(animate)
  }
 })},{threshold:.04})
-all('.track,.num,.record,.process article,.offers a,.story article,.intro figure,.toolrow a,.homegrid h2,.selected h2,.chartbox,.path,.wall img').forEach((el,i)=>{el.classList.add('appear');el.style.setProperty('--wait',(i%3)*65+'ms');reveal.observe(el)})
+all('.track,.num,.record,.process article,.offers a,.story article,.intro figure,.toolrow a,.homegrid h2,.selected h2,.chartbox,.wall img').forEach((el,i)=>{el.classList.add('appear');el.style.setProperty('--wait',(i%3)*65+'ms');reveal.observe(el)})
 if(hero){let title=hero.querySelector('h1');title.innerHTML=title.innerHTML.split(/<br>/).map((l,i)=>'<span class="hl" style="--n:'+i+'">'+l+'</span>').join('')}
 if(matchMedia('(pointer:fine)').matches){
  all('.cta,.outline,.record,.toolrow a,.arch').forEach(el=>{
