@@ -41,7 +41,7 @@ section.calc{padding-top:3vw}.calc>p{max-width:48em}.calcbody{margin-top:3vw;gri
 @media(max-width:980px){header nav{gap:18px}.wizard h1{font-size:4.7vw}.wizard img{height:31vw}.calcbody{gap:3vw}.calcfields{grid-template-columns:1fr}.calcbody aside{position:sticky;top:15px}.stage{padding:26px}.controls .cta{padding:13px 15px}.classic .toolrow h3{font-size:26px}.calc h1,.hub h1{font-size:6vw}.stage .actions{gap:16px}.wizard .label{font-size:14px}.tools .label{font-size:14px}}
 @media(max-width:700px){.toolrow,.highlight,.insight,.wizard,.calcbody{display:block}.toolrow a,.insight>*,.calcbody aside,.stage{padding:24px 18px;margin-top:14px}.hero .actions{gap:14px}.hero .cta{padding:14px 16px}.hero .textlink{font-size:13px}.ticker span{gap:18px;margin-right:18px}.ticker{padding-block:11px}.wizard h1,.hub h1,.calc h1{font-size:9.2vw;margin:16px 0}.wizard p{font-size:14px}.wizard figure{display:none}.wizard .stage{margin:22px -2vw 0}.stage .cta{padding:14px 15px}.stage .controls{gap:10px}.stage .progressbar{margin-bottom:20px}.highlight h2{font-size:8.6vw}.highlight img{height:52vw}.highlight figure{margin-top:24px}.calcbody aside{position:static;margin-top:24px}.calcfields{grid-template-columns:1fr 1fr;gap:4px 12px}.calcfields label{font-size:13px}.calcfields input{padding:12px 9px;font-size:16px}.calcbody summary{font-size:19px}.calcbody output{font-size:36px}.calcbody .cta{width:100%}.progressbar span{width:54%}.insight h3{font-size:26px}.stage .options button{padding:12px}.classic .hero .actions{gap:16px}.chapter{min-height:228px}.pager{justify-content:end}#motion{width:35px;height:35px;right:9px;bottom:9px}}
 .still *,.still *::before,.still *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.still{scroll-behavior:auto}.still .appear{opacity:1;transform:none}.still .arch img,.still .film video{translate:none;scale:1}.still::view-transition-old(root),.still::view-transition-new(root){animation:none}
-header #motion{position:static;background:transparent;color:inherit;box-shadow:none;border:1px solid currentColor;width:34px;height:34px;font-size:14px;flex-shrink:0}header #motion:hover{opacity:.7}.studio header #motion{color:var(--wine)}header nav{gap:1.45vw}header{gap:12px}.expandFilm,.filmPause{position:absolute;top:20px;right:20px;background:#1a141777;color:white;border:1px solid #fff9;border-radius:50%;width:43px;height:43px;font:24px/1 Arial;z-index:3}.filmPause{right:74px;font-size:16px}.film:fullscreen video{object-fit:contain;filter:none;scale:1}.film:fullscreen{background:#12100e}.deck{margin:3vw 0 4vw;display:grid;grid-template-columns:48% 52%;min-height:31vw;background:var(--deep);color:var(--paper)}.deck figure{position:relative;overflow:hidden}.deck img{position:absolute;height:100%;object-position:center 30%;animation:soft .66s}.deckcopy{padding:3vw 4vw;display:flex;flex-direction:column;justify-content:space-between}.deckcopy article{animation:rise .52s var(--ease)}.deck .label,.classic .deck .label{color:var(--paper);font:clamp(11px,.94vw,16px)/1.4 body;letter-spacing:.1em}.deck h2{font-size:4vw;margin:1.5vw 0}.deck p{font-size:1.04em}.deck .pager{margin-top:24px;align-items:center;font-size:.87em;gap:14px}.classic .deck figure{border-radius:16vw 16vw 0 0;margin:3vw 0 0 3vw}.classic .deck{background:#90753e}.studio .deck img{filter:grayscale(1)}.hoverView{height:15vw;margin-top:2em;overflow:hidden}.hoverView img{height:100%;object-position:center 37%}.classic .hoverView{border-radius:8vw 8vw 0 0}.studio .hoverView img{filter:grayscale(1)}.classic .wall a{width:100%;display:block}.classic .wall a img{transition:filter .4s,scale .4s}.classic .wall a:hover img{scale:1.04}.classic .wall a+a{margin-top:-1.6vw}.classic .wall a:hover{opacity:1}
+header #motion{position:static;background:transparent;color:inherit;box-shadow:none;border:1px solid currentColor;width:34px;height:34px;font-size:14px;flex-shrink:0}header #motion:hover{opacity:.7}.studio header #motion{color:var(--wine)}header nav{gap:1.45vw}header{gap:12px}.expandFilm,.filmPause{position:absolute;top:20px;right:20px;background:#1a141777;color:white;border:1px solid #fff9;border-radius:50%;width:43px;height:43px;font:24px/1 Arial;z-index:3}.filmPause{right:74px;font-size:16px}.film:fullscreen video{object-fit:contain;filter:none;scale:1}.film:fullscreen{background:#12100e}.deck{margin:3vw 0 4vw;display:grid;grid-template-columns:48% 52%;min-height:31vw;background:var(--deep);color:var(--paper)}.deck figure{position:relative;overflow:hidden}.deck figure>img{position:absolute;height:100%;object-position:center 30%;animation:soft .66s}.deckcopy{padding:3vw 4vw;display:flex;flex-direction:column;justify-content:space-between}.deckcopy article{animation:rise .52s var(--ease)}.deck .label,.classic .deck .label{color:var(--paper);font:clamp(11px,.94vw,16px)/1.4 body;letter-spacing:.1em}.deck h2{font-size:4vw;margin:1.5vw 0}.deck p{font-size:1.04em}.deck .pager{margin-top:24px;align-items:center;font-size:.87em;gap:14px}.classic .deck figure{border-radius:16vw 16vw 0 0;margin:3vw 0 0 3vw}.classic .deck{background:#90753e}.studio .deck figure>img{filter:grayscale(1)}.hoverView{height:15vw;margin-top:2em;overflow:hidden}.hoverView img{height:100%;object-position:center 37%}.classic .hoverView{border-radius:8vw 8vw 0 0}.studio .hoverView img{filter:grayscale(1)}.classic .wall a{width:100%;display:block}.classic .wall a img{transition:filter .4s,scale .4s}.classic .wall a:hover img{scale:1.04}.classic .wall a+a{margin-top:-1.6vw}.classic .wall a:hover{opacity:1}
 @media(min-width:981px) and (max-width:1120px){header nav{gap:1vw}header .outline{padding:10px;gap:8px;font-size:12px}.studio header .brand{font-size:19px}}
 @media(max-width:980px){header nav{gap:17px}header .menu{margin-left:auto}.hoverView{height:25vw}.deck h2{font-size:34px}.deck p{font-size:14px}.deck .pager button{width:38px;height:38px}.deck .pager{margin-top:16px}}
 @media(max-width:700px){.hoverView{display:none}.deck{display:block;margin:28px 0}.deck figure{height:54vw}.classic .deck figure{margin:0;border-radius:0}.deckcopy{min-height:325px;padding:24px}.deck h2{font-size:30px;margin:12px 0}.deck .pager{justify-content:space-between}.filmPause,.expandFilm{height:36px;width:36px;top:14px;right:14px}.filmPause{right:60px}.classic .wall div a+a{display:none}.classic .wall a img{transform:none}.studio .brand{font-size:20px}.classic .hero .actions{gap:10px}.classic .hero .cta{font-size:13px}}
@@ -754,3 +754,94 @@ body nav.open #extraNav{display:contents}
 body .eCinema img:nth-of-type(4){left:33%;width:67%;mask-image:linear-gradient(90deg,transparent 0%,#0007 16%,#000 46%);object-position:70% 50%}
 }
 
+
+/* Client identities and undisclosed projects */
+body .caseMark{
+ --mark-width:clamp(125px,9.7vw,196px);
+ display:inline-flex;flex:none;width:var(--mark-width);max-width:100%;
+ height:auto;aspect-ratio:2.16;align-items:center;justify-content:center;
+ border:1px solid #39251417;background:#fff;color:#2f251f;
+ overflow:hidden;vertical-align:middle;border-radius:3px;box-sizing:border-box;
+ font:500 13px/1.26 body,sans-serif;letter-spacing:0;text-transform:none;
+}
+body .caseMark[data-client] img:only-child{
+ position:static;inset:auto;display:block;width:79%;height:78%;margin:0;
+ object-fit:contain;object-position:center;filter:none;opacity:1;
+ transform:none;scale:1;animation:none;border-radius:0;max-width:none;
+}
+body .caseMark[data-client="ikura"]{background:#bcb2a9}
+body .caseMark[data-client="ikura"] img:only-child{width:100%;height:100%;object-fit:cover}
+body .caseMark[data-client="maroon"] img:only-child{width:100%;height:100%;object-fit:contain}
+body .caseMark[data-client="il-forno"] img:only-child{width:92%;height:100%}
+body .casePrivate{gap:9px;padding:7px 10px;background:#fffbf5f2;color:#473a30}
+body .casePrivate svg{flex:none}
+body .casePrivate>span{display:block;color:inherit;text-align:left;text-transform:none;font:500 clamp(11px,.8vw,16px)/1.25 body,sans-serif;letter-spacing:0;max-width:8.5em}
+body .caseMark.casePrivate{width:clamp(136px,10.6vw,216px);aspect-ratio:2.35}
+body .brandLine{display:flex;align-items:center;gap:clamp(16px,1.8vw,36px);min-width:0}
+body .caseTitle .brandLine .caseMark{--mark-width:clamp(162px,13.4vw,268px)}
+body .caseTitle .brandLine .label{font:500 clamp(11px,.85vw,16px)/1.5 body;letter-spacing:.11em}
+body .caseTitle .brandLine a:hover{opacity:1;box-shadow:0 4px 20px #42301c17}
+body .caseTitle .brandLine .casePrivate{background:var(--tint)}
+body .deckcopy .brandLine .caseMark{--mark-width:clamp(125px,10.6vw,206px)}
+body .deckcopy .brandLine .label{line-height:1.55;letter-spacing:.105em;text-wrap:balance}
+body .companyRow .directoryBrand{display:flex;gap:clamp(14px,1.6vw,32px);align-items:center;min-width:0}
+body .companyRow .caseMark{--mark-width:clamp(108px,8.5vw,163px)}
+body .record .caseMark,body .comparePhoto .caseMark{box-shadow:0 3px 16px #2116121a}
+html:not(.still) body .record:has(.edScene):hover .caseMark img{scale:1}
+body.classic .record>.caseMark{position:absolute;z-index:1;top:clamp(14px,1.45vw,32px);left:clamp(14px,1.45vw,32px)}
+body.studio .record .recTop{align-items:flex-start}
+body .record .cardWords small{display:block;margin-bottom:.75em;color:#f5d6b3;font:500 clamp(11px,.79vw,16px)/1.4 body;letter-spacing:.115em}
+body .record .cardWords>span{display:block;font:400 clamp(14px,1.05vw,20px)/1.5 body;letter-spacing:-.012em}
+body .caseNext>span{display:flex;align-items:center;gap:clamp(14px,1.8vw,40px);text-align:left}
+body .caseNext>strong{flex:1}
+body .caseNext .caseMark{--mark-width:clamp(108px,8.8vw,174px)}
+body .pGeo article>.caseMark{display:flex;margin:20px 0}
+body .pGeo article>.caseMark+h2{margin-top:.4em}
+body .pCompare article .comparePhoto{position:relative;overflow:hidden}
+body .pCompare article .comparePhoto>img{display:block;margin:0}
+body .pCompare .comparePhoto .caseMark{position:absolute;top:clamp(12px,1.3vw,34px);left:clamp(12px,1.3vw,34px)}
+body .pCompare .compareClient{margin:1.55em 0 .4em;color:var(--accent);font:500 clamp(14px,1.16vw,22px)/1.4 body}
+body #proApp .pCompare .compareClient+h3{margin-top:.45em}
+/* Keep the subject's face within the service preview. */
+body[data-page="private"] .homegrid .hoverView{height:clamp(218px,20.25vw,500px)}
+body[data-page="private"] .hoverView img[src$="photo11.jpg"]{object-position:50% 49%}
+body[data-page="private"] .hoverView img[src$="a399.jpg"]{object-position:50% 10%}
+body[data-page="private"] .hoverView img[src$="a363.jpg"]{object-position:50% 24%}
+@media(min-width:761px) and (max-width:1050px){
+ body .deckcopy .brandLine .caseMark{--mark-width:105px}
+ body .deckcopy .brandLine .label{letter-spacing:.04em}
+ body .caseTitle .brandLine .caseMark{--mark-width:138px}
+ body .deckcopy .brandLine{gap:12px}
+ body .caseTitle .brandLine .label{letter-spacing:.07em}
+}
+@media(max-width:760px){
+ body .brandLine{gap:14px}
+ body .caseTitle .brandLine{margin-bottom:20px}
+ body .caseTitle .brandLine .caseMark{--mark-width:clamp(122px,37vw,168px)}
+ body .caseTitle .brandLine .label,body .deckcopy .brandLine .label{font-size:10px;letter-spacing:.07em}
+ body .deckcopy .brandLine .caseMark{--mark-width:clamp(110px,31vw,150px)}
+ body .deckcopy .brandLine .casePrivate{width:126px}
+ body .deckcopy .brandLine{margin-bottom:16px}
+ body .companyRow .directoryBrand{align-items:center;gap:14px}
+ body .companyRow .directoryBrand b{font-size:21px}
+ body .companyRow .caseMark{--mark-width:90px}
+ body .companyRow .directoryBrand small{font-size:12px}
+ body .companyRow .outside{margin-left:104px}
+ body .pCompare .comparePhoto .caseMark{position:relative;top:auto;left:auto;display:flex;margin:10px auto 0;--mark-width:100%;box-shadow:none}
+ body .pCompare .comparePhoto .casePrivate{width:100%;aspect-ratio:2.16;padding:5px;gap:6px;min-height:50px}
+ body .pCompare .comparePhoto .casePrivate>span{font-size:10px;line-height:1.35}
+ body .pCompare .comparePhoto .casePrivate svg{width:14px}
+ body .pCompare .compareClient{font-size:13px;margin:12px 0 0}
+ body .caseNext>span{max-width:100%;font-size:14px}
+ body .caseNext .caseMark{--mark-width:106px}
+ body .caseNext .casePrivate{width:116px;gap:6px;padding:6px 7px}
+ body .caseNext .casePrivate>span{font-size:10px}
+ }
+@media(max-width:365px){
+ body .deckcopy .brandLine{gap:10px}
+ body .deckcopy .brandLine .caseMark{--mark-width:98px}
+ body .caseTitle .brandLine .caseMark{--mark-width:122px}
+ body .deckcopy .brandLine .label,body .caseTitle .brandLine .label{font-size:9.5px}
+ body .caseNext>span{gap:10px}
+ body .pCompare .comparePhoto .casePrivate svg{display:none}
+}
