@@ -1,0 +1,109 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HrForProfit · Демо</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f1ee;color:#222;font:14px Arial,sans-serif}header,nav,aside{display:flex;align-items:center;gap:8px}header{justify-content:space-between;padding:0 2vw;height:59px;background:#fff;border-bottom:1px solid #ddd}button,select{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;border-radius:22px;padding:10px 15px}select{border:1px solid #c7c5c1;max-width:22vw;padding:9px 13px}button:hover{background:#eee}button[aria-pressed=true]{background:#222;color:white}iframe{display:block;width:100%;height:calc(100dvh - 59px);border:0}b{font-size:17px}small{color:#777}nav{gap:2px}@media(max-width:850px){b,small{display:none}header{gap:4px;padding:0 8px}button,select{font-size:12px;padding:9px 10px}select{max-width:33vw}}@media(max-width:480px){header{height:50px}iframe{height:calc(100dvh - 50px)}button,select{font-size:11px;padding:8px 7px}select{max-width:30vw}}body{background:#211b18}header{background:#f7f4ee}button[aria-pressed=true]{background:#4f2524}button,select{border-radius:3px}b{font:20px Georgia}select{font-size:13px}@media(max-width:540px){select{font-size:11px}}</style><meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website"><meta property="og:title" content="HrForProfit · Демо сайта"><meta property="og:description" content="Агентство Настасьи Ворониной. Подбор руководителей и обучение команд в HoReCa. Варианты Studio и Classic."><meta property="og:url" content="https://gooseino.github.io/hrforprofit/"><meta property="og:image" content="https://gooseino.github.io/hrforprofit/studio/social/index.jpg"></head>
+<body><header><b>HrForProfit <small> / Демо</small></b><nav><button data-theme="classic">01 · Classic</button><button data-theme="studio">02 · Studio</button></nav><aside><small>54 страницы</small><select aria-label="Перейти на страницу"></select></aside></header><iframe id="comparison" allowfullscreen title="Демо сайта HrForProfit"></iframe>
+<script>
+const pages={
+  "index": "Подбор руководителей в HoReCa",
+  "hr-audit": "Диагностика команды",
+  "shift": "Симулятор смены",
+  "economics": "Экономика команды",
+  "offer": "Коммерческое предложение",
+  "atlas": "География и сравнение кейсов",
+  "pathways": "Карта карьеры",
+  "cases": "Кейсы и результаты",
+  "about": "Об агентстве",
+  "materials": "Рабочие материалы",
+  "russian-yard": "Русский Дворик",
+  "services": "Услуги для бизнеса",
+  "academy": "Обучение команд HoReCa",
+  "hotels": "Обучение команды отеля",
+  "tools": "Инструменты",
+  "private": "Специалистам",
+  "bar-manager": "Сетевой бар-менеджер",
+  "brand-chef": "Бренд-шеф",
+  "brief": "Заявка на подбор",
+  "calculator": "Цена ошибки найма",
+  "career-review": "Как показать свой вклад в результат ресторана",
+  "career-test": "Карьерная диагностика",
+  "career": "Карьерная консультация",
+  "consulting": "Выход в консалтинг",
+  "contacts": "Контакты",
+  "crisis": "Антикризисный HR",
+  "delegation": "Как перестать вести каждую смену лично",
+  "diagnostic": "Диагностика бизнеса",
+  "executive-search": "Подбор топ-менеджеров",
+  "guest-service": "Сервис и продажи",
+  "head-chef": "Шеф-повар",
+  "hr-director": "HR-директор",
+  "hr-launch": "Запуск HR-процессов",
+  "ikura": "Ikura Izakaya Nikkei",
+  "il-forno": "il FORNO",
+  "interview": "Как отличить сильного шефа на интервью",
+  "journal": "Журнал агентства",
+  "launch-partner": "Партнёр для запуска",
+  "leaders": "Обучение руководителей смен",
+  "maroon": "Maroon",
+  "method": "Как работаем",
+  "program": "Конструктор программы",
+  "restaurants": "Обучение команды ресторана",
+  "role-beverage": "Бар-менеджер сети · Профиль",
+  "role-brand-kitchen": "Бренд-шеф · Профиль",
+  "role-general-manager": "Управляющий рестораном · Профиль",
+  "role-hr-lead": "HR-директор · Профиль",
+  "role-kitchen": "Шеф-повар · Профиль",
+  "role-operations": "Операционный директор · Профиль",
+  "roles": "Кого вы ищете?",
+  "service-audit": "Аудит сервиса",
+  "street-sushi": "Сеть стритфуда",
+  "training": "Тренинги для руководителей",
+  "workshop": "Репетиция интервью"
+};
+const frame=document.getElementById('comparison'),select=document.querySelector('select'),buttons=[...document.querySelectorAll('button[data-theme]')]
+for(let [id,label] of Object.entries(pages))select.add(new Option(label,id))
+let theme='',page='',role='',position=0,snapshot=null
+const rolePattern=/^(?:[0-7]|restaurants|hotels|leaders|service-audit)$/
+function navigate(t,k,r=''){
+ const next='#'+t+'/'+k+(rolePattern.test(r)?'/'+r:'')
+ if(location.hash===next)frame.contentWindow.scrollTo(0,0)
+ else location.hash=next
+}
+buttons.forEach(b=>b.onclick=()=>navigate(b.dataset.theme,page,role))
+select.onchange=()=>navigate(theme,select.value)
+function activate(win){
+ if(win!==frame.contentWindow)return
+ win.hfpSaved=snapshot
+ win.hfpRole=role||undefined
+ const doc=win.document
+ doc.addEventListener('click',e=>{
+  let a=e.target.closest('a')
+  if(!a||e.defaultPrevented||a.hasAttribute('download'))return
+  const href=a.getAttribute('href')||''
+  if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener noreferrer';return}
+  if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return
+  if(href.startsWith('#')){e.preventDefault();doc.getElementById(href.slice(1))?.scrollIntoView();return}
+  const [file,r]=href.split('#'),key=file.replace(/\.html$/,'')
+  if(!Object.hasOwn(pages,key)||!file.endsWith('.html'))return
+  e.preventDefault()
+  navigate(theme,key,a.dataset.hire||a.dataset.track||a.dataset.sheet||r||'')
+ })
+ const scrollY=position
+ win.addEventListener('load',()=>{if(scrollY)win.scrollTo({top:scrollY,behavior:'instant'})},{once:true})
+}
+function render(){
+ let [t,k,r]=location.hash.slice(1).split('/')
+ if(t!=='classic'&&t!=='studio')t='studio'
+ if(!Object.hasOwn(pages,k))k='index'
+ const win=frame.contentWindow,swapping=page===k&&theme!==t
+ snapshot=swapping?win.getHfpState?.():null
+ position=swapping?win.scrollY:0
+ page=k;theme=t;role=rolePattern.test(r)?r:''
+ select.value=page
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(theme===b.dataset.theme)))
+ document.title='HrForProfit · '+(theme==='studio'?'Studio':'Classic')+' · '+pages[page]
+ win.location.replace(new URL(theme+'/'+page+'.html',location.href).href)
+}
+if(!location.hash)history.replaceState(null,'','#studio/index')
+window.addEventListener('hashchange',render)
+render()
+
+</script></body></html>
