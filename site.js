@@ -1,3 +1,4 @@
+window.hfpPictures=Object.assign({"chef.jpg":"../assets/chef.webp","desk.jpg":"../assets/desk.webp","hall.jpg":"../assets/hall.webp","hero.jpg":"../assets/hero.webp","photo1.jpg":"../assets/photo1.webp","photo11.jpg":"../assets/photo11.webp","photo13.jpg":"../assets/photo13.webp","plate.jpg":"../assets/plate.webp","porter.jpg":"../assets/porter.webp","role.jpg":"../assets/role.webp","room.jpg":"../assets/room.webp","team.jpg":"../assets/team.webp"},window.hfpPictures);
 (function(){if(window.frameElement?.id==='comparison' && typeof parent.activate==='function')parent.activate(window)})();
 if(!window.gsap){
 /*!
@@ -56,10 +57,6 @@ function filterCases(k){
 }
 
 const menu=$('.menu'),nav=$('nav'),dlg=$('dialog'),select=$('dialog select'),ta=$('dialog textarea')
-function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'Закрыть ×':'Меню ☰'}
-menu.onclick=()=>toggle(!nav.classList.contains('open'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
-document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
 const context=$('.caseTitle h1')?.textContent;function update(){
  ta.placeholder=select.selectedIndex>3&&select.selectedIndex<7?'Какая у вас роль и чего хотите достичь?':'Город, формат проекта и задача'
  $('#send').href='https://t.me/NastasyaVoronina_HRD_Consult?text='+encodeURIComponent('Настасья, здравствуйте! Интересует направление «'+select.value+'». '+(context?'Хочу обсудить задачу по примеру кейса «'+context+'». ':'')+ta.value.trim())
@@ -631,13 +628,15 @@ if(page==='offer'){
 if(page==='atlas'){
  const clientMarks={"brand-chef":"<span class=\"caseMark\" data-client=\"brand-chef\"><img src=\"../assets/novikov.svg\" alt=\"Novikov Group\"></span>","hr-director":"<span class=\"caseMark casePrivate\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"22\" viewBox=\"0 0 18 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><rect x=\"2\" y=\"9\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M5 9V6a4 4 0 018 0v3M9 13v3\" stroke-linecap=\"round\"/></svg><span>Компания не раскрыта</span></span>","bar-manager":"<span class=\"caseMark casePrivate\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"22\" viewBox=\"0 0 18 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><rect x=\"2\" y=\"9\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M5 9V6a4 4 0 018 0v3M9 13v3\" stroke-linecap=\"round\"/></svg><span>Компания не раскрыта</span></span>","head-chef":"<span class=\"caseMark casePrivate\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"22\" viewBox=\"0 0 18 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><rect x=\"2\" y=\"9\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M5 9V6a4 4 0 018 0v3M9 13v3\" stroke-linecap=\"round\"/></svg><span>Компания не раскрыта</span></span>","launch-partner":"<span class=\"caseMark casePrivate\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"22\" viewBox=\"0 0 18 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><rect x=\"2\" y=\"9\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M5 9V6a4 4 0 018 0v3M9 13v3\" stroke-linecap=\"round\"/></svg><span>Компания не раскрыта</span></span>","ikura":"<span class=\"caseMark\" data-client=\"ikura\"><img src=\"../assets/media3_9.jpg\" alt=\"Ikura Izakaya Nikkei\"></span>","maroon":"<span class=\"caseMark\" data-client=\"maroon\"><img src=\"../assets/media3_3.jpg\" alt=\"Maroon\"></span>","russian-yard":"<span class=\"caseMark\" data-client=\"russian-yard\"><img src=\"../assets/yard.svg\" alt=\"Русский Дворик\"></span>","il-forno":"<span class=\"caseMark\" data-client=\"il-forno\"><img src=\"../assets/media3_0.jpg\" alt=\"il FORNO\"></span>","street-sushi":"<span class=\"caseMark casePrivate\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"22\" viewBox=\"0 0 18 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><rect x=\"2\" y=\"9\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M5 9V6a4 4 0 018 0v3M9 13v3\" stroke-linecap=\"round\"/></svg><span>Под NDA</span></span>"}
  const list=keys.filter(k=>data.cases[k][10])
- s.city??=0;s.place??=0;s.compare??=[5,6]
+ const pair=String(window.hfpRole||location.hash.slice(1)).match(/^pair-([0-9])-([0-9])$/)
+ s.city??=0;s.place??=0;s.compare??=pair&&pair[1]!==pair[2]?[+pair[1],+pair[2]]:[5,6]
+ if(pair)window.addEventListener('load',()=>requestAnimationFrame(()=>$('.pCompare')?.scrollIntoView({block:'start',behavior:'instant'})),{once:true})
  function atlas(){
  const id=list[s.place],c=data.cases[id],town=c[10]
  const markers=[['Москва',29,72],['Сергиев Посад',65,24]]
  const map='<div class="pMap"><svg viewBox="0 0 640 430" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-20 240Q180 40 400 160T680 130M-10 208Q200 20 430 140T680 110M-20 280Q160 20 390 180T690 170M110 460Q220 410 156 304T240 -40M155 460Q255 410 181 304T278 -40M212 460Q305 400 225 304T344 -40M-40 384Q207 192 381 295T710 277M-40 420Q209 215 376 320T710 308"/><circle cx="185" cy="310" r="115"/><circle cx="185" cy="310" r="82"/><circle cx="415" cy="103" r="60"/></g><path d="M185 310Q320 300 337 212T415 103" fill="none" stroke="#f9dda0" stroke-dasharray="6 6" stroke-width="2"/></svg>'+markers.map(([name,x,y],j)=>'<button style="left:'+x+'%;top:'+y+'%" aria-pressed="'+(name===town)+'" data-town="'+j+'"><i></i>'+name+'</button>').join('')+'<small>Схема · без масштаба</small></div>'
  const cityList=list.map((k,j)=>[data.cases[k],j]).filter(([x])=>x[10]===town)
- app.innerHTML='<div class="pGeo">'+map+'<article><div class="sup">'+town+'</div><div class="pTabs">'+cityList.map(([x,j])=>btn('data-city="'+j+'"',x[0],s.place===j)).join('')+'</div>'+clientMarks[id]+'<h2>'+c[0]+'</h2><p>'+c[11]+'</p><p>'+c[3]+'</p><div class="actions">'+link(id,'Открыть кейс','cta')+'<a class="textlink" href="https://'+c[9]+'/" target="_blank" rel="noopener noreferrer">Сайт компании ↗</a></div></article></div><div class="pCompare"><h2>Сравнить кейсы</h2><p>Выберите два проекта. У каждого результата свой период и единица измерения.</p><div class="pPair">'+s.compare.map((j,i)=>'<label>Проект '+(i+1)+'<select data-side="'+i+'">'+opts(keys.map(k=>data.cases[k][0]),j)+'</select></label>').join('')+'</div><div class="pPair">'+s.compare.map(j=>{let k=keys[j],a=data.cases[k];return '<article><div class="comparePhoto">'+pic(a[4])+clientMarks[k]+'</div><div class="compareClient">'+a[0]+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><strong>'+a[5]+'</strong><p>'+a[6]+'</p>'+link(k,'Весь кейс')+'</article>'}).join('')+'</div></div>'
+ app.innerHTML='<div class="pGeo">'+map+'<article><div class="sup">'+town+'</div><div class="pTabs">'+cityList.map(([x,j])=>btn('data-city="'+j+'"',x[0],s.place===j)).join('')+'</div>'+clientMarks[id]+'<h2>'+c[0]+'</h2><p>'+c[11]+'</p><p>'+c[3]+'</p><div class="actions">'+link(id,'Открыть кейс','cta')+'<a class="textlink" href="https://'+c[9]+'/" target="_blank" rel="noopener noreferrer">Сайт компании ↗</a></div></article></div><div class="pCompare"><div class="compareHead"><h2>Сравнить кейсы</h2><button class="copyPair" aria-live="polite">Скопировать ссылку ↗</button></div><p>Выберите два проекта. У каждого результата свой период и единица измерения.</p><div class="pPair">'+s.compare.map((j,i)=>'<label>Проект '+(i+1)+'<select data-side="'+i+'">'+opts(keys.map(k=>data.cases[k][0]),j)+'</select></label>').join('')+'</div><div class="pPair">'+s.compare.map(j=>{let k=keys[j],a=data.cases[k];return '<article><div class="comparePhoto">'+pic(a[4])+clientMarks[k]+'</div><div class="compareClient">'+a[0]+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><strong>'+a[5]+'</strong><p>'+a[6]+'</p>'+link(k,'Весь кейс')+'</article>'}).join('')+'</div></div>'
  all('[data-town]').forEach((el,j)=>el.onclick=()=>{s.place=list.findIndex(k=>data.cases[k][10]===markers[j][0]);atlas();all('[data-town]')[j].focus({preventScroll:true});anim($('.pGeo article'))})
  all('[data-city]').forEach(b=>b.onclick=()=>{s.place=+b.dataset.city;atlas();$('.pGeo [aria-pressed=true][data-city]').focus({preventScroll:true});anim($('.pGeo article'))})
  all('[data-side]').forEach((el,i)=>el.onchange=()=>{let other=1-i;if(s.compare[other]===+el.value)s.compare[other]=s.compare[i];s.compare[i]=+el.value;atlas();all('[data-side]')[i].focus({preventScroll:true});anim($('.pCompare .pPair:last-child'))})
@@ -684,19 +683,12 @@ all('.pImpact,.pKit,.pCopy,.pBio,.pDock,.pCaseBand').forEach(el=>io.observe(el))
 ;/* Edition. Navigation, slideshow and motion */
 (()=>{
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
- const more=$('.eMore>button'), navbar=$('header nav')
- const closeMore=()=>more?.setAttribute('aria-expanded','false')
- if(more){
-  more.onclick=()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'))
-  document.addEventListener('click',e=>{if(!e.target.closest('.eMore'))closeMore()})
-  document.addEventListener('focusin',e=>{if(!e.target.closest('.eMore'))closeMore()})
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.getAttribute('aria-expanded')==='true'){closeMore();more.focus()}})
- }
  const root=document.documentElement, gallery=$('.eCinema'),stop=()=>root.classList.contains('still'),gs=window.gsap
  let slide=0,stamp=0,elapsed=0,frame=0,hold=false,ctx,first=true,move,enabled=true
  const reel=$('dialog.screening'),tour=$('.tour'),pictures=$$('.eCinema img')
  function change(n){
   slide=(n+pictures.length)%pictures.length
+  $$('.stills button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===slide)))
   pictures.forEach((s,i)=>s.classList.toggle('playing',i===slide))
   $('.shotLink').href=pictures[slide].dataset.target
   $('.shotLink').textContent=pictures[slide].dataset.title
@@ -715,6 +707,7 @@ all('.pImpact,.pKit,.pCopy,.pBio,.pDock,.pCaseBand').forEach(el=>io.observe(el))
   reel.addEventListener('click',e=>{if(e.target===reel)reel.close()})
   reel.onclose=()=>{tour.pause();document.body.style.overflow='';if(!stop())move?.resume();show.focus({preventScroll:true})}
   $$('.ePager button').forEach((el,i)=>el.onclick=()=>change(slide+(i?1:-1)))
+  $$('.stills button').forEach((btn,i)=>btn.onclick=()=>change(i))
   const pager=$('.ePager')
   pager.onmouseenter=()=>hold=true;pager.onmouseleave=()=>hold=false
   let tx=0,ty=0
@@ -727,7 +720,7 @@ all('.pImpact,.pKit,.pCopy,.pBio,.pDock,.pCaseBand').forEach(el=>io.observe(el))
  }
  function tick(t){
   if(!gallery||!gallery.isConnected||stop())return
-  if(stamp&&!hold&&enabled&&!reel.open&&!$('.ePager:focus-within')&&!document.hidden)elapsed+=Math.min(90,t-stamp)
+  if(stamp&&!hold&&enabled&&!$('dialog[open]')&&!$('.stills:hover,.stills:focus-within,.ePager:focus-within')&&!document.hidden)elapsed+=Math.min(90,t-stamp)
   stamp=t
   if(elapsed>=9500)change(slide+1)
   if(enabled&&!hold)$('.ePosition').style.setProperty('--progress',elapsed/9500)
@@ -764,4 +757,3 @@ all('.pImpact,.pKit,.pCopy,.pBio,.pDock,.pCaseBand').forEach(el=>io.observe(el))
  motion()
  window.__endEdition=()=>{watcher.disconnect();gallery?.stop();cancelAnimationFrame(frame);move?.kill();ctx?.revert();if(window.ScrollTrigger)ScrollTrigger.disable(true,true);gs?.ticker.sleep();tour?.pause()}
 })()
-
